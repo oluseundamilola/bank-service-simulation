@@ -1,0 +1,3 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    com.dami.bank.config.SqlTestContainersSpringContextCustomizerFactory,com.\
+    dami.bank.config.RedisTestContainersSpringContextCustomizerFactory
