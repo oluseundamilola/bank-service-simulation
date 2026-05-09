@@ -1,0 +1,64 @@
+entity BankCustomer {
+    firstName String required,
+    lastName String required,
+    email String required unique,
+    phoneNumber String required unique,
+    dateOfBirth LocalDate,
+    createdAt Instant required
+}
+
+entity BankAccount {
+    accountNumber String required unique,
+    balance BigDecimal required,
+    currency String required,
+    status AccountStatus required,
+    ipAddress String,
+    location String,
+    createdAt Instant required
+}
+
+entity Transaction {
+    transactionReference String required unique,
+    amount BigDecimal required,
+    transactionType TransactionType required,
+    status TransactionStatus required,
+    deviceId String,
+    ipAddress String,
+    location String,
+    narration String,
+    createdAt Instant required,
+    completedAt Instant
+}
+
+relationship OneToMany {
+    BankCustomer  to BankAccount
+}
+
+relationship ManyToOne {
+    Transaction{fromAccount(accountNumber) required} to BankAccount,
+    Transaction{toAccount(accountNumber) required} to BankAccount
+}
+
+enum AccountStatus {
+    ACTIVE,
+    BLOCKED,
+    SUSPENDED
+}
+
+enum TransactionStatus {
+    PENDING,
+    SUCCESS,
+    FAILED,
+    REVERSED
+}
+
+enum TransactionType {
+    TRANSFER,
+    DEPOSIT,
+    WITHDRAWAL
+}
+
+dto * with mapstruct
+service * with serviceClass
+paginate * with pagination
+filter *
