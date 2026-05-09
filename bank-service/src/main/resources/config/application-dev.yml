@@ -29,6 +29,13 @@ management:
       probability: 1.0 # report 100% of traces
 
 spring:
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    bootstrap-servers: localhost:9092
+    admin:
+      auto-create: true
   jpa:
     hibernate:
       ddl-auto: update

@@ -2,6 +2,8 @@ package com.app.bank.extended.service;
 
 import com.app.bank.domain.enumeration.TransactionStatus;
 import com.app.bank.domain.enumeration.TransactionType;
+import com.app.bank.extended.DTOs.TransactionEventDTO;
+import com.app.bank.extended.events.TransactionEventPublisher;
 import com.app.bank.extended.utils.BankAccountUtils;
 import com.app.bank.service.TransactionService;
 import com.app.bank.service.dto.BankAccountDTO;
@@ -27,6 +29,7 @@ public class TransactionSimulationService {
     private final TransactionService transactionService;
 
     private final Random random = new Random();
+    private final TransactionEventPublisher transactionEventPublisher;
 
     /**
      * Automatically starts when the application starts.
@@ -89,6 +92,10 @@ public class TransactionSimulationService {
 
                 TransactionDTO savedTransaction =
                     transactionService.save(transaction);
+
+
+                TransactionEventDTO eventToPublish = convertTransactionToEvent(savedTransaction);
+                transactionEventPublisher.publishTransaction(eventToPublish);
 
                 log.info(
                     "[SIMULATOR] Transaction Generated | Ref: {} | From: {} | To: {} | Amount: {}",
@@ -333,4 +340,61 @@ public class TransactionSimulationService {
             Thread.currentThread().interrupt();
         }
     }
+
+    /**
+     * Convert TransactionDTO to Kafka TransactionEventDTO.
+     */
+    private TransactionEventDTO convertTransactionToEvent(
+        TransactionDTO transaction
+    ) {
+
+        TransactionEventDTO event = new TransactionEventDTO();
+
+        event.setTransactionReference(
+            transaction.getTransactionReference()
+        );
+
+        event.setAmount(
+            transaction.getAmount()
+        );
+
+        event.setTransactionType(
+            transaction.getTransactionType().name()
+        );
+
+        event.setStatus(
+            transaction.getStatus().name()
+        );
+
+        event.setFromAccount(
+            transaction.getFromAccount().getAccountNumber()
+        );
+
+        event.setToAccount(
+            transaction.getToAccount().getAccountNumber()
+        );
+
+        event.setDeviceId(
+            transaction.getDeviceId()
+        );
+
+        event.setIpAddress(
+            transaction.getIpAddress()
+        );
+
+        event.setLocation(
+            transaction.getLocation()
+        );
+
+        event.setNarration(
+            transaction.getNarration()
+        );
+
+        event.setCreatedAt(
+            transaction.getCreatedAt()
+        );
+
+        return event;
+    }
+
 }
