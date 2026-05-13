@@ -62,6 +62,9 @@ class BankAccountResourceIT {
     private static final Instant DEFAULT_CREATED_AT = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_CREATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
+    private static final String DEFAULT_DEVICE_ID = "AAAAAAAAAA";
+    private static final String UPDATED_DEVICE_ID = "BBBBBBBBBB";
+
     private static final String ENTITY_API_URL = "/api/bank-accounts";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -101,7 +104,8 @@ class BankAccountResourceIT {
             .status(DEFAULT_STATUS)
             .ipAddress(DEFAULT_IP_ADDRESS)
             .location(DEFAULT_LOCATION)
-            .createdAt(DEFAULT_CREATED_AT);
+            .createdAt(DEFAULT_CREATED_AT)
+            .deviceId(DEFAULT_DEVICE_ID);
     }
 
     /**
@@ -118,7 +122,8 @@ class BankAccountResourceIT {
             .status(UPDATED_STATUS)
             .ipAddress(UPDATED_IP_ADDRESS)
             .location(UPDATED_LOCATION)
-            .createdAt(UPDATED_CREATED_AT);
+            .createdAt(UPDATED_CREATED_AT)
+            .deviceId(UPDATED_DEVICE_ID);
     }
 
     @BeforeEach
@@ -279,7 +284,8 @@ class BankAccountResourceIT {
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].ipAddress").value(hasItem(DEFAULT_IP_ADDRESS)))
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
-            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())));
+            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
+            .andExpect(jsonPath("$.[*].deviceId").value(hasItem(DEFAULT_DEVICE_ID)));
     }
 
     @Test
@@ -300,7 +306,8 @@ class BankAccountResourceIT {
             .andExpect(jsonPath("$.status").value(DEFAULT_STATUS.toString()))
             .andExpect(jsonPath("$.ipAddress").value(DEFAULT_IP_ADDRESS))
             .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
-            .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()));
+            .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()))
+            .andExpect(jsonPath("$.deviceId").value(DEFAULT_DEVICE_ID));
     }
 
     @Test
@@ -656,6 +663,56 @@ class BankAccountResourceIT {
 
     @Test
     @Transactional
+    void getAllBankAccountsByDeviceIdIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedBankAccount = bankAccountRepository.saveAndFlush(bankAccount);
+
+        // Get all the bankAccountList where deviceId equals to
+        defaultBankAccountFiltering("deviceId.equals=" + DEFAULT_DEVICE_ID, "deviceId.equals=" + UPDATED_DEVICE_ID);
+    }
+
+    @Test
+    @Transactional
+    void getAllBankAccountsByDeviceIdIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedBankAccount = bankAccountRepository.saveAndFlush(bankAccount);
+
+        // Get all the bankAccountList where deviceId in
+        defaultBankAccountFiltering("deviceId.in=" + DEFAULT_DEVICE_ID + "," + UPDATED_DEVICE_ID, "deviceId.in=" + UPDATED_DEVICE_ID);
+    }
+
+    @Test
+    @Transactional
+    void getAllBankAccountsByDeviceIdIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedBankAccount = bankAccountRepository.saveAndFlush(bankAccount);
+
+        // Get all the bankAccountList where deviceId is not null
+        defaultBankAccountFiltering("deviceId.specified=true", "deviceId.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllBankAccountsByDeviceIdContainsSomething() throws Exception {
+        // Initialize the database
+        insertedBankAccount = bankAccountRepository.saveAndFlush(bankAccount);
+
+        // Get all the bankAccountList where deviceId contains
+        defaultBankAccountFiltering("deviceId.contains=" + DEFAULT_DEVICE_ID, "deviceId.contains=" + UPDATED_DEVICE_ID);
+    }
+
+    @Test
+    @Transactional
+    void getAllBankAccountsByDeviceIdNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedBankAccount = bankAccountRepository.saveAndFlush(bankAccount);
+
+        // Get all the bankAccountList where deviceId does not contain
+        defaultBankAccountFiltering("deviceId.doesNotContain=" + UPDATED_DEVICE_ID, "deviceId.doesNotContain=" + DEFAULT_DEVICE_ID);
+    }
+
+    @Test
+    @Transactional
     void getAllBankAccountsByBankCustomerIsEqualToSomething() throws Exception {
         BankCustomer bankCustomer;
         if (TestUtil.findAll(em, BankCustomer.class).isEmpty()) {
@@ -696,7 +753,8 @@ class BankAccountResourceIT {
             .andExpect(jsonPath("$.[*].status").value(hasItem(DEFAULT_STATUS.toString())))
             .andExpect(jsonPath("$.[*].ipAddress").value(hasItem(DEFAULT_IP_ADDRESS)))
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
-            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())));
+            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
+            .andExpect(jsonPath("$.[*].deviceId").value(hasItem(DEFAULT_DEVICE_ID)));
 
         // Check, that the count call also returns 1
         restBankAccountMockMvc
@@ -751,7 +809,8 @@ class BankAccountResourceIT {
             .status(UPDATED_STATUS)
             .ipAddress(UPDATED_IP_ADDRESS)
             .location(UPDATED_LOCATION)
-            .createdAt(UPDATED_CREATED_AT);
+            .createdAt(UPDATED_CREATED_AT)
+            .deviceId(UPDATED_DEVICE_ID);
         BankAccountDTO bankAccountDTO = bankAccountMapper.toDto(updatedBankAccount);
 
         restBankAccountMockMvc
@@ -879,7 +938,8 @@ class BankAccountResourceIT {
             .status(UPDATED_STATUS)
             .ipAddress(UPDATED_IP_ADDRESS)
             .location(UPDATED_LOCATION)
-            .createdAt(UPDATED_CREATED_AT);
+            .createdAt(UPDATED_CREATED_AT)
+            .deviceId(UPDATED_DEVICE_ID);
 
         restBankAccountMockMvc
             .perform(

@@ -30,10 +30,18 @@ management:
 
 spring:
   kafka:
+    consumer:
+      group-id: bank-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
     bootstrap-servers: localhost:9092
+    properties:
+      spring.json.add.type.headers: false
+      spring.json.value.default.type: com.app.bank.extended.DTOs.InspectionResultDTO
     admin:
       auto-create: true
   jpa:

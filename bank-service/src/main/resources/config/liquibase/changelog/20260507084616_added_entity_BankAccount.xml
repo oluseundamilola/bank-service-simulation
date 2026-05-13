@@ -35,6 +35,9 @@
             <column name="created_at" type="${datetimeType}">
                 <constraints nullable="false" />
             </column>
+            <column name="device_id" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
             <column name="bank_customer_id" type="bigint">
                 <constraints nullable="true" />
             </column>
@@ -67,6 +70,7 @@
             <column name="ip_address" type="string"/>
             <column name="location" type="string"/>
             <column name="created_at" type="date"/>
+            <column name="device_id" type="string"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

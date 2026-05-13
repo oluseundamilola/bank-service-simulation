@@ -86,6 +86,7 @@ class TransactionCriteriaTest {
         transactionCriteria.narration();
         transactionCriteria.createdAt();
         transactionCriteria.completedAt();
+        transactionCriteria.isBlocked();
         transactionCriteria.fromAccountId();
         transactionCriteria.toAccountId();
         transactionCriteria.distinct();
@@ -105,6 +106,7 @@ class TransactionCriteriaTest {
                 condition.apply(criteria.getNarration()) &&
                 condition.apply(criteria.getCreatedAt()) &&
                 condition.apply(criteria.getCompletedAt()) &&
+                condition.apply(criteria.getIsBlocked()) &&
                 condition.apply(criteria.getFromAccountId()) &&
                 condition.apply(criteria.getToAccountId()) &&
                 condition.apply(criteria.getDistinct()),
@@ -126,6 +128,7 @@ class TransactionCriteriaTest {
                 condition.apply(criteria.getNarration(), copy.getNarration()) &&
                 condition.apply(criteria.getCreatedAt(), copy.getCreatedAt()) &&
                 condition.apply(criteria.getCompletedAt(), copy.getCompletedAt()) &&
+                condition.apply(criteria.getIsBlocked(), copy.getIsBlocked()) &&
                 condition.apply(criteria.getFromAccountId(), copy.getFromAccountId()) &&
                 condition.apply(criteria.getToAccountId(), copy.getToAccountId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),

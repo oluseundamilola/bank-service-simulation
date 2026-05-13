@@ -83,6 +83,7 @@ class BankAccountCriteriaTest {
         bankAccountCriteria.ipAddress();
         bankAccountCriteria.location();
         bankAccountCriteria.createdAt();
+        bankAccountCriteria.deviceId();
         bankAccountCriteria.bankCustomerId();
         bankAccountCriteria.distinct();
     }
@@ -98,6 +99,7 @@ class BankAccountCriteriaTest {
                 condition.apply(criteria.getIpAddress()) &&
                 condition.apply(criteria.getLocation()) &&
                 condition.apply(criteria.getCreatedAt()) &&
+                condition.apply(criteria.getDeviceId()) &&
                 condition.apply(criteria.getBankCustomerId()) &&
                 condition.apply(criteria.getDistinct()),
             "every filter matches"
@@ -115,6 +117,7 @@ class BankAccountCriteriaTest {
                 condition.apply(criteria.getIpAddress(), copy.getIpAddress()) &&
                 condition.apply(criteria.getLocation(), copy.getLocation()) &&
                 condition.apply(criteria.getCreatedAt(), copy.getCreatedAt()) &&
+                condition.apply(criteria.getDeviceId(), copy.getDeviceId()) &&
                 condition.apply(criteria.getBankCustomerId(), copy.getBankCustomerId()) &&
                 condition.apply(criteria.getDistinct(), copy.getDistinct()),
             "every filter matches"

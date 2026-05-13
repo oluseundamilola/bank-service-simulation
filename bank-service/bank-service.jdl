@@ -14,7 +14,8 @@ entity BankAccount {
     status AccountStatus required,
     ipAddress String,
     location String,
-    createdAt Instant required
+    createdAt Instant required,
+    deviceId String
 }
 
 entity Transaction {
@@ -27,7 +28,8 @@ entity Transaction {
     location String,
     narration String,
     createdAt Instant required,
-    completedAt Instant
+    completedAt Instant,
+    isBlocked Boolean
 }
 
 relationship OneToMany {
@@ -49,7 +51,8 @@ enum TransactionStatus {
     PENDING,
     SUCCESS,
     FAILED,
-    REVERSED
+    REVERSED,
+    BLOCKED
 }
 
 enum TransactionType {

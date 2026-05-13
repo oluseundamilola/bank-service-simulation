@@ -81,6 +81,7 @@ public class BankAccountQueryService extends QueryService<BankAccount> {
                 buildStringSpecification(criteria.getIpAddress(), BankAccount_.ipAddress),
                 buildStringSpecification(criteria.getLocation(), BankAccount_.location),
                 buildRangeSpecification(criteria.getCreatedAt(), BankAccount_.createdAt),
+                buildStringSpecification(criteria.getDeviceId(), BankAccount_.deviceId),
                 buildSpecification(criteria.getBankCustomerId(), root ->
                     root.join(BankAccount_.bankCustomer, JoinType.LEFT).get(BankCustomer_.id)
                 )

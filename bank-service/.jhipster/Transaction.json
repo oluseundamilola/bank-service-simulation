@@ -27,7 +27,7 @@
       "fieldName": "status",
       "fieldType": "TransactionStatus",
       "fieldValidateRules": ["required"],
-      "fieldValues": "PENDING,SUCCESS,FAILED,REVERSED"
+      "fieldValues": "PENDING,SUCCESS,FAILED,REVERSED,BLOCKED"
     },
     {
       "fieldName": "deviceId",
@@ -53,6 +53,10 @@
     {
       "fieldName": "completedAt",
       "fieldType": "Instant"
+    },
+    {
+      "fieldName": "isBlocked",
+      "fieldType": "Boolean"
     }
   ],
   "jpaMetamodelFiltering": true,

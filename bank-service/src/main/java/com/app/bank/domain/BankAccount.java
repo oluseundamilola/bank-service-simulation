@@ -50,6 +50,9 @@ public class BankAccount implements Serializable {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "device_id")
+    private String deviceId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "bankAccounts" }, allowSetters = true)
     private BankCustomer bankCustomer;
@@ -160,6 +163,19 @@ public class BankAccount implements Serializable {
         this.createdAt = createdAt;
     }
 
+    public String getDeviceId() {
+        return this.deviceId;
+    }
+
+    public BankAccount deviceId(String deviceId) {
+        this.setDeviceId(deviceId);
+        return this;
+    }
+
+    public void setDeviceId(String deviceId) {
+        this.deviceId = deviceId;
+    }
+
     public BankCustomer getBankCustomer() {
         return this.bankCustomer;
     }
@@ -204,6 +220,7 @@ public class BankAccount implements Serializable {
             ", ipAddress='" + getIpAddress() + "'" +
             ", location='" + getLocation() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
+            ", deviceId='" + getDeviceId() + "'" +
             "}";
     }
 }

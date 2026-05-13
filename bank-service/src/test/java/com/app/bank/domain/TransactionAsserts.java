@@ -61,7 +61,8 @@ public class TransactionAsserts {
             .satisfies(a -> assertThat(a.getLocation()).as("check location").isEqualTo(expected.getLocation()))
             .satisfies(a -> assertThat(a.getNarration()).as("check narration").isEqualTo(expected.getNarration()))
             .satisfies(a -> assertThat(a.getCreatedAt()).as("check createdAt").isEqualTo(expected.getCreatedAt()))
-            .satisfies(a -> assertThat(a.getCompletedAt()).as("check completedAt").isEqualTo(expected.getCompletedAt()));
+            .satisfies(a -> assertThat(a.getCompletedAt()).as("check completedAt").isEqualTo(expected.getCompletedAt()))
+            .satisfies(a -> assertThat(a.getIsBlocked()).as("check isBlocked").isEqualTo(expected.getIsBlocked()));
     }
 
     /**

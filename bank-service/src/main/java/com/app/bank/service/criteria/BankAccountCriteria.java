@@ -56,6 +56,8 @@ public class BankAccountCriteria implements Serializable, Criteria {
 
     private InstantFilter createdAt;
 
+    private StringFilter deviceId;
+
     private LongFilter bankCustomerId;
 
     private Boolean distinct;
@@ -71,6 +73,7 @@ public class BankAccountCriteria implements Serializable, Criteria {
         this.ipAddress = other.optionalIpAddress().map(StringFilter::copy).orElse(null);
         this.location = other.optionalLocation().map(StringFilter::copy).orElse(null);
         this.createdAt = other.optionalCreatedAt().map(InstantFilter::copy).orElse(null);
+        this.deviceId = other.optionalDeviceId().map(StringFilter::copy).orElse(null);
         this.bankCustomerId = other.optionalBankCustomerId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
@@ -232,6 +235,25 @@ public class BankAccountCriteria implements Serializable, Criteria {
         this.createdAt = createdAt;
     }
 
+    public StringFilter getDeviceId() {
+        return deviceId;
+    }
+
+    public Optional<StringFilter> optionalDeviceId() {
+        return Optional.ofNullable(deviceId);
+    }
+
+    public StringFilter deviceId() {
+        if (deviceId == null) {
+            setDeviceId(new StringFilter());
+        }
+        return deviceId;
+    }
+
+    public void setDeviceId(StringFilter deviceId) {
+        this.deviceId = deviceId;
+    }
+
     public LongFilter getBankCustomerId() {
         return bankCustomerId;
     }
@@ -288,6 +310,7 @@ public class BankAccountCriteria implements Serializable, Criteria {
             Objects.equals(ipAddress, that.ipAddress) &&
             Objects.equals(location, that.location) &&
             Objects.equals(createdAt, that.createdAt) &&
+            Objects.equals(deviceId, that.deviceId) &&
             Objects.equals(bankCustomerId, that.bankCustomerId) &&
             Objects.equals(distinct, that.distinct)
         );
@@ -295,7 +318,19 @@ public class BankAccountCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, accountNumber, balance, currency, status, ipAddress, location, createdAt, bankCustomerId, distinct);
+        return Objects.hash(
+            id,
+            accountNumber,
+            balance,
+            currency,
+            status,
+            ipAddress,
+            location,
+            createdAt,
+            deviceId,
+            bankCustomerId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -310,6 +345,7 @@ public class BankAccountCriteria implements Serializable, Criteria {
             optionalIpAddress().map(f -> "ipAddress=" + f + ", ").orElse("") +
             optionalLocation().map(f -> "location=" + f + ", ").orElse("") +
             optionalCreatedAt().map(f -> "createdAt=" + f + ", ").orElse("") +
+            optionalDeviceId().map(f -> "deviceId=" + f + ", ").orElse("") +
             optionalBankCustomerId().map(f -> "bankCustomerId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";

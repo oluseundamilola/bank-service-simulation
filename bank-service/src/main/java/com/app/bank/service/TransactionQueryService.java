@@ -84,6 +84,7 @@ public class TransactionQueryService extends QueryService<Transaction> {
                 buildStringSpecification(criteria.getNarration(), Transaction_.narration),
                 buildRangeSpecification(criteria.getCreatedAt(), Transaction_.createdAt),
                 buildRangeSpecification(criteria.getCompletedAt(), Transaction_.completedAt),
+                buildSpecification(criteria.getIsBlocked(), Transaction_.isBlocked),
                 buildSpecification(criteria.getFromAccountId(), root ->
                     root.join(Transaction_.fromAccount, JoinType.LEFT).get(BankAccount_.id)
                 ),

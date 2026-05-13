@@ -61,6 +61,9 @@ public class Transaction implements Serializable {
     @Column(name = "completed_at")
     private Instant completedAt;
 
+    @Column(name = "is_blocked")
+    private Boolean isBlocked;
+
     @ManyToOne(optional = false)
     @NotNull
     @JsonIgnoreProperties(value = { "bankCustomer" }, allowSetters = true)
@@ -216,6 +219,19 @@ public class Transaction implements Serializable {
         this.completedAt = completedAt;
     }
 
+    public Boolean getIsBlocked() {
+        return this.isBlocked;
+    }
+
+    public Transaction isBlocked(Boolean isBlocked) {
+        this.setIsBlocked(isBlocked);
+        return this;
+    }
+
+    public void setIsBlocked(Boolean isBlocked) {
+        this.isBlocked = isBlocked;
+    }
+
     public BankAccount getFromAccount() {
         return this.fromAccount;
     }
@@ -276,6 +292,7 @@ public class Transaction implements Serializable {
             ", narration='" + getNarration() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
             ", completedAt='" + getCompletedAt() + "'" +
+            ", isBlocked='" + getIsBlocked() + "'" +
             "}";
     }
 }

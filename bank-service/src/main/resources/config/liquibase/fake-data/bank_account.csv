@@ -1,11 +1,11 @@
-id;account_number;balance;currency;status;ip_address;location;created_at
-1;yet miserly whether;20156.88;meh;SUSPENDED;paltry eek fond;aha before;2026-05-07T08:39:46
-2;summary peaceful oddball;16505.1;delightfully;SUSPENDED;polarisation;kosher;2026-05-06T11:14:31
-3;veto;26592.9;what agitated atop;ACTIVE;for;however happy-go-lucky;2026-05-07T01:36:13
-4;self-confidence woot incinerate;10708.15;heavenly approach yuck;ACTIVE;foolishly confute;haul which since;2026-05-07T01:42:34
-5;amongst daughter though;4785.88;democratize gee;SUSPENDED;impeccable advocate;cannon;2026-05-06T21:50:20
-6;however;5725.59;huzzah despite;ACTIVE;yum;aw;2026-05-07T02:18:16
-7;lobster;24253.3;duh potentially account;BLOCKED;battle;wherever interchange;2026-05-07T03:34:49
-8;behind;20433.3;scare;ACTIVE;remark;ferociously below what;2026-05-07T04:31:43
-9;knavishly curiously whoever;13472.16;modulo tail opposite;BLOCKED;gray;brr squiggly;2026-05-06T19:49:11
-10;steel;19370.98;quarrel mmm;SUSPENDED;backbone;ribbon;2026-05-07T05:44:24
+id;account_number;balance;currency;status;ip_address;location;created_at;device_id
+1;yet miserly whether;20156.88;meh;SUSPENDED;paltry eek fond;aha before;2026-05-07T08:39:46;summary peaceful oddball
+2;ew what;26270.21;instead;SUSPENDED;lightly actual;yet;2026-05-07T08:08:58;excepting extent
+3;unpleasant snowplow;20857.97;poorly gadzooks yippee;ACTIVE;unfortunate ornery lest;oof premise;2026-05-06T22:55:36;because save
+4;indeed even;14891.25;pish eyebrow;BLOCKED;incidentally nor;lively ingratiate;2026-05-06T18:04:59;consequently hmph blah
+5;lieu;6786.66;sheathe instantly;SUSPENDED;vastly;hmph duh potentially;2026-05-06T11:13:18;dislocate battle kindly
+6;interchange than brook;5795.51;ew lieu uh-huh;BLOCKED;um incomplete profitable;what next;2026-05-06T12:38:14;oh
+7;inside mountain;7769.52;cook monumental since;ACTIVE;cleave wilted wise;backbone;2026-05-06T12:36:46;under
+8;whoever bourgeoisie rough;23370.42;gently;SUSPENDED;moist like exonerate;awful bashfully truly;2026-05-07T05:42:11;absent harmful phooey
+9;formula;21007.82;celsius even gadzooks;SUSPENDED;tensely;quaintly;2026-05-07T05:06:33;insist tuba meh
+10;under;21269;easy yawn adviser;BLOCKED;brown;yahoo;2026-05-06T13:05:42;gee

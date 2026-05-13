@@ -41,6 +41,8 @@ public class TransactionDTO implements Serializable {
 
     private Instant completedAt;
 
+    private Boolean isBlocked;
+
     @NotNull
     private BankAccountDTO fromAccount;
 
@@ -135,6 +137,14 @@ public class TransactionDTO implements Serializable {
         this.completedAt = completedAt;
     }
 
+    public Boolean getIsBlocked() {
+        return isBlocked;
+    }
+
+    public void setIsBlocked(Boolean isBlocked) {
+        this.isBlocked = isBlocked;
+    }
+
     public BankAccountDTO getFromAccount() {
         return fromAccount;
     }
@@ -187,6 +197,7 @@ public class TransactionDTO implements Serializable {
             ", narration='" + getNarration() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
             ", completedAt='" + getCompletedAt() + "'" +
+            ", isBlocked='" + getIsBlocked() + "'" +
             ", fromAccount=" + getFromAccount() +
             ", toAccount=" + getToAccount() +
             "}";

@@ -80,6 +80,8 @@ public class TransactionCriteria implements Serializable, Criteria {
 
     private InstantFilter completedAt;
 
+    private BooleanFilter isBlocked;
+
     private LongFilter fromAccountId;
 
     private LongFilter toAccountId;
@@ -100,6 +102,7 @@ public class TransactionCriteria implements Serializable, Criteria {
         this.narration = other.optionalNarration().map(StringFilter::copy).orElse(null);
         this.createdAt = other.optionalCreatedAt().map(InstantFilter::copy).orElse(null);
         this.completedAt = other.optionalCompletedAt().map(InstantFilter::copy).orElse(null);
+        this.isBlocked = other.optionalIsBlocked().map(BooleanFilter::copy).orElse(null);
         this.fromAccountId = other.optionalFromAccountId().map(LongFilter::copy).orElse(null);
         this.toAccountId = other.optionalToAccountId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
@@ -319,6 +322,25 @@ public class TransactionCriteria implements Serializable, Criteria {
         this.completedAt = completedAt;
     }
 
+    public BooleanFilter getIsBlocked() {
+        return isBlocked;
+    }
+
+    public Optional<BooleanFilter> optionalIsBlocked() {
+        return Optional.ofNullable(isBlocked);
+    }
+
+    public BooleanFilter isBlocked() {
+        if (isBlocked == null) {
+            setIsBlocked(new BooleanFilter());
+        }
+        return isBlocked;
+    }
+
+    public void setIsBlocked(BooleanFilter isBlocked) {
+        this.isBlocked = isBlocked;
+    }
+
     public LongFilter getFromAccountId() {
         return fromAccountId;
     }
@@ -397,6 +419,7 @@ public class TransactionCriteria implements Serializable, Criteria {
             Objects.equals(narration, that.narration) &&
             Objects.equals(createdAt, that.createdAt) &&
             Objects.equals(completedAt, that.completedAt) &&
+            Objects.equals(isBlocked, that.isBlocked) &&
             Objects.equals(fromAccountId, that.fromAccountId) &&
             Objects.equals(toAccountId, that.toAccountId) &&
             Objects.equals(distinct, that.distinct)
@@ -417,6 +440,7 @@ public class TransactionCriteria implements Serializable, Criteria {
             narration,
             createdAt,
             completedAt,
+            isBlocked,
             fromAccountId,
             toAccountId,
             distinct
@@ -438,6 +462,7 @@ public class TransactionCriteria implements Serializable, Criteria {
             optionalNarration().map(f -> "narration=" + f + ", ").orElse("") +
             optionalCreatedAt().map(f -> "createdAt=" + f + ", ").orElse("") +
             optionalCompletedAt().map(f -> "completedAt=" + f + ", ").orElse("") +
+            optionalIsBlocked().map(f -> "isBlocked=" + f + ", ").orElse("") +
             optionalFromAccountId().map(f -> "fromAccountId=" + f + ", ").orElse("") +
             optionalToAccountId().map(f -> "toAccountId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +

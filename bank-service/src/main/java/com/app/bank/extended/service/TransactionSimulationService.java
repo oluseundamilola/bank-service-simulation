@@ -90,12 +90,22 @@ public class TransactionSimulationService {
                 TransactionDTO transaction =
                     buildPendingTransaction(sender, receiver, amount);
 
+                int i = fraudChances();
+                if(i == 6){
+                    transaction.setIpAddress("12.213.565");
+                    transaction.setLocation("China");
+                    transaction.setAmount(amount.multiply(BigDecimal.valueOf(5)));
+                }
+
+
                 TransactionDTO savedTransaction =
                     transactionService.save(transaction);
 
-
                 TransactionEventDTO eventToPublish = convertTransactionToEvent(savedTransaction);
                 transactionEventPublisher.publishTransaction(eventToPublish);
+
+
+
 
                 log.info(
                     "[SIMULATOR] Transaction Generated | Ref: {} | From: {} | To: {} | Amount: {}",
@@ -195,6 +205,10 @@ public class TransactionSimulationService {
         return amount.setScale(2, RoundingMode.HALF_UP);
     }
 
+    private int fraudChances() {
+        return random.nextInt(6) + 1;
+    }
+
     /**
      * Build transaction object.
      */
@@ -205,6 +219,7 @@ public class TransactionSimulationService {
     ) {
 
         TransactionDTO transaction = new TransactionDTO();
+        transaction.setIsBlocked(false);
 
         transaction.setTransactionReference(
             generateTransactionReference()
@@ -225,15 +240,15 @@ public class TransactionSimulationService {
         transaction.setToAccount(receiver);
 
         transaction.setDeviceId(
-            generateDeviceId()
+            sender.getDeviceId()
         );
 
         transaction.setIpAddress(
-            generateIpAddress()
+            sender.getIpAddress()
         );
 
         transaction.setLocation(
-            generateLocation()
+            sender.getLocation()
         );
 
         transaction.setNarration(
@@ -265,7 +280,7 @@ public class TransactionSimulationService {
      */
     private String generateDeviceId() {
 
-        return "DEVICE-" +
+        return "HUAWEI-" +
             UUID.randomUUID()
                 .toString()
                 .substring(0, 8)

@@ -2,8 +2,11 @@ package com.app.bank.extended.utils;
 
 import com.app.bank.domain.enumeration.AccountStatus;
 import com.app.bank.service.BankAccountQueryService;
+import com.app.bank.service.TransactionQueryService;
 import com.app.bank.service.criteria.BankAccountCriteria;
+import com.app.bank.service.criteria.TransactionCriteria;
 import com.app.bank.service.dto.BankAccountDTO;
+import com.app.bank.service.dto.TransactionDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -21,6 +24,9 @@ public class BankAccountUtils {
     @Autowired
     private BankAccountQueryService bankAccountQueryService;
 
+    @Autowired
+    private TransactionQueryService transactionQueryService;
+
 
     public Optional<BankAccountDTO> findByAccountNumber(String accountNumber) {
         if (accountNumber == null || accountNumber.trim().isEmpty()) {
@@ -36,6 +42,20 @@ public class BankAccountUtils {
         List<BankAccountDTO> results = bankAccountQueryService.findByCriteria(criteria, pageable).getContent();
 
         return results.stream().findFirst();
+    }
+
+    public TransactionDTO findTransactionByRef(String ref) {
+
+
+        TransactionCriteria criteria = new TransactionCriteria();
+        StringFilter refFilter = new StringFilter();
+        refFilter.setEquals(ref.trim());
+        criteria.setTransactionReference(refFilter);
+
+        Pageable pageable = PageRequest.of(0, 1);
+        TransactionDTO transactionDTO = transactionQueryService.findByCriteria(criteria, pageable).stream().findFirst().orElseThrow();
+
+        return transactionDTO;
     }
 
 

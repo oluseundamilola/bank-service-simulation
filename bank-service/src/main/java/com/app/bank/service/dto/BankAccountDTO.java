@@ -34,6 +34,8 @@ public class BankAccountDTO implements Serializable {
     @NotNull
     private Instant createdAt;
 
+    private String deviceId;
+
     private BankCustomerDTO bankCustomer;
 
     public Long getId() {
@@ -100,6 +102,14 @@ public class BankAccountDTO implements Serializable {
         this.createdAt = createdAt;
     }
 
+    public String getDeviceId() {
+        return deviceId;
+    }
+
+    public void setDeviceId(String deviceId) {
+        this.deviceId = deviceId;
+    }
+
     public BankCustomerDTO getBankCustomer() {
         return bankCustomer;
     }
@@ -141,6 +151,7 @@ public class BankAccountDTO implements Serializable {
             ", ipAddress='" + getIpAddress() + "'" +
             ", location='" + getLocation() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
+            ", deviceId='" + getDeviceId() + "'" +
             ", bankCustomer=" + getBankCustomer() +
             "}";
     }

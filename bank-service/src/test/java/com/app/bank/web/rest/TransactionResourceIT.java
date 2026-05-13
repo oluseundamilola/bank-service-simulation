@@ -81,6 +81,9 @@ class TransactionResourceIT {
     private static final Instant DEFAULT_COMPLETED_AT = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_COMPLETED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
+    private static final Boolean DEFAULT_IS_BLOCKED = false;
+    private static final Boolean UPDATED_IS_BLOCKED = true;
+
     private static final String ENTITY_API_URL = "/api/transactions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -129,7 +132,8 @@ class TransactionResourceIT {
             .location(DEFAULT_LOCATION)
             .narration(DEFAULT_NARRATION)
             .createdAt(DEFAULT_CREATED_AT)
-            .completedAt(DEFAULT_COMPLETED_AT);
+            .completedAt(DEFAULT_COMPLETED_AT)
+            .isBlocked(DEFAULT_IS_BLOCKED);
         // Add required entity
         BankAccount bankAccount;
         if (TestUtil.findAll(em, BankAccount.class).isEmpty()) {
@@ -162,7 +166,8 @@ class TransactionResourceIT {
             .location(UPDATED_LOCATION)
             .narration(UPDATED_NARRATION)
             .createdAt(UPDATED_CREATED_AT)
-            .completedAt(UPDATED_COMPLETED_AT);
+            .completedAt(UPDATED_COMPLETED_AT)
+            .isBlocked(UPDATED_IS_BLOCKED);
         // Add required entity
         BankAccount bankAccount;
         if (TestUtil.findAll(em, BankAccount.class).isEmpty()) {
@@ -339,7 +344,8 @@ class TransactionResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].narration").value(hasItem(DEFAULT_NARRATION)))
             .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
-            .andExpect(jsonPath("$.[*].completedAt").value(hasItem(DEFAULT_COMPLETED_AT.toString())));
+            .andExpect(jsonPath("$.[*].completedAt").value(hasItem(DEFAULT_COMPLETED_AT.toString())))
+            .andExpect(jsonPath("$.[*].isBlocked").value(hasItem(DEFAULT_IS_BLOCKED)));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -380,7 +386,8 @@ class TransactionResourceIT {
             .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
             .andExpect(jsonPath("$.narration").value(DEFAULT_NARRATION))
             .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()))
-            .andExpect(jsonPath("$.completedAt").value(DEFAULT_COMPLETED_AT.toString()));
+            .andExpect(jsonPath("$.completedAt").value(DEFAULT_COMPLETED_AT.toString()))
+            .andExpect(jsonPath("$.isBlocked").value(DEFAULT_IS_BLOCKED));
     }
 
     @Test
@@ -861,6 +868,36 @@ class TransactionResourceIT {
 
     @Test
     @Transactional
+    void getAllTransactionsByIsBlockedIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedTransaction = transactionRepository.saveAndFlush(transaction);
+
+        // Get all the transactionList where isBlocked equals to
+        defaultTransactionFiltering("isBlocked.equals=" + DEFAULT_IS_BLOCKED, "isBlocked.equals=" + UPDATED_IS_BLOCKED);
+    }
+
+    @Test
+    @Transactional
+    void getAllTransactionsByIsBlockedIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedTransaction = transactionRepository.saveAndFlush(transaction);
+
+        // Get all the transactionList where isBlocked in
+        defaultTransactionFiltering("isBlocked.in=" + DEFAULT_IS_BLOCKED + "," + UPDATED_IS_BLOCKED, "isBlocked.in=" + UPDATED_IS_BLOCKED);
+    }
+
+    @Test
+    @Transactional
+    void getAllTransactionsByIsBlockedIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedTransaction = transactionRepository.saveAndFlush(transaction);
+
+        // Get all the transactionList where isBlocked is not null
+        defaultTransactionFiltering("isBlocked.specified=true", "isBlocked.specified=false");
+    }
+
+    @Test
+    @Transactional
     void getAllTransactionsByFromAccountIsEqualToSomething() throws Exception {
         BankAccount fromAccount;
         if (TestUtil.findAll(em, BankAccount.class).isEmpty()) {
@@ -926,7 +963,8 @@ class TransactionResourceIT {
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
             .andExpect(jsonPath("$.[*].narration").value(hasItem(DEFAULT_NARRATION)))
             .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
-            .andExpect(jsonPath("$.[*].completedAt").value(hasItem(DEFAULT_COMPLETED_AT.toString())));
+            .andExpect(jsonPath("$.[*].completedAt").value(hasItem(DEFAULT_COMPLETED_AT.toString())))
+            .andExpect(jsonPath("$.[*].isBlocked").value(hasItem(DEFAULT_IS_BLOCKED)));
 
         // Check, that the count call also returns 1
         restTransactionMockMvc
@@ -984,7 +1022,8 @@ class TransactionResourceIT {
             .location(UPDATED_LOCATION)
             .narration(UPDATED_NARRATION)
             .createdAt(UPDATED_CREATED_AT)
-            .completedAt(UPDATED_COMPLETED_AT);
+            .completedAt(UPDATED_COMPLETED_AT)
+            .isBlocked(UPDATED_IS_BLOCKED);
         TransactionDTO transactionDTO = transactionMapper.toDto(updatedTransaction);
 
         restTransactionMockMvc
@@ -1075,11 +1114,13 @@ class TransactionResourceIT {
         partialUpdatedTransaction.setId(transaction.getId());
 
         partialUpdatedTransaction
-            .transactionReference(UPDATED_TRANSACTION_REFERENCE)
             .amount(UPDATED_AMOUNT)
             .transactionType(UPDATED_TRANSACTION_TYPE)
             .status(UPDATED_STATUS)
-            .deviceId(UPDATED_DEVICE_ID);
+            .ipAddress(UPDATED_IP_ADDRESS)
+            .location(UPDATED_LOCATION)
+            .createdAt(UPDATED_CREATED_AT)
+            .isBlocked(UPDATED_IS_BLOCKED);
 
         restTransactionMockMvc
             .perform(
@@ -1120,7 +1161,8 @@ class TransactionResourceIT {
             .location(UPDATED_LOCATION)
             .narration(UPDATED_NARRATION)
             .createdAt(UPDATED_CREATED_AT)
-            .completedAt(UPDATED_COMPLETED_AT);
+            .completedAt(UPDATED_COMPLETED_AT)
+            .isBlocked(UPDATED_IS_BLOCKED);
 
         restTransactionMockMvc
             .perform(

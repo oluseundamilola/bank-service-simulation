@@ -40,6 +40,10 @@
       "fieldName": "createdAt",
       "fieldType": "Instant",
       "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "deviceId",
+      "fieldType": "String"
     }
   ],
   "jpaMetamodelFiltering": true,
