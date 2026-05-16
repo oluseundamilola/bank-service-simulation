@@ -1,0 +1,187 @@
+/* =========================
+   BASE PAGE
+========================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #0d1117;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.user-dashboard-container {
+    padding: 24px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.user-dashboard-header {
+    margin-bottom: 25px;
+}
+
+.user-dashboard-header h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.user-dashboard-header p {
+    margin-top: 6px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* =========================
+   STATES (LOADING / ERROR / EMPTY)
+========================= */
+
+.loading-box,
+.error-box,
+.empty-box {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    color: #9ca3af;
+    margin-top: 20px;
+}
+
+.error-box {
+    border-color: #dc2626;
+    color: #fecaca;
+}
+
+/* =========================
+   LIST CONTAINER
+========================= */
+
+.user-transactions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* =========================
+   TRANSACTION ROW (MAIN CARD)
+========================= */
+
+.user-transaction-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 18px;
+
+    transition: all 0.25s ease;
+}
+
+.user-transaction-row:hover {
+    transform: translateY(-2px);
+    border-color: #58a6ff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   LEFT SIDE (DETAILS)
+========================= */
+
+.user-transaction-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 70%;
+}
+
+.tx-ref {
+    font-weight: bold;
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.tx-detail {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.4;
+}
+
+/* =========================
+   RIGHT SIDE (STATUS)
+========================= */
+
+.user-transaction-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 140px;
+}
+
+/* STATUS BADGES */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* COLORS */
+.green {
+    background: #14532d;
+    color: #dcfce7;
+}
+
+.yellow {
+    background: #854d0e;
+    color: #fef9c3;
+}
+
+.orange {
+    background: #9a3412;
+    color: #ffedd5;
+}
+
+.red {
+    background: #7f1d1d;
+    color: #fee2e2;
+}
+
+/* TEXT INFO */
+.status-text {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.time-text {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .user-transaction-row {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .user-transaction-left {
+        max-width: 100%;
+    }
+
+    .user-transaction-right {
+        align-items: flex-start;
+        min-width: auto;
+    }
+}
