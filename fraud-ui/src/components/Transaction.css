@@ -1,0 +1,126 @@
+.logs-section {
+    margin-top: 25px;
+}
+
+.logs-header {
+    margin-bottom: 15px;
+}
+
+.logs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.log-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161b22;
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.highlight-new {
+    animation: glowPulse 2.8s ease;
+}
+
+@keyframes glowPulse {
+
+    0% {
+        box-shadow: 0 0 0px #00ff88;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #00ff88;
+    }
+
+    100% {
+        box-shadow: 0 0 0px #00ff88;
+    }
+}
+
+.log-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.log-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.transaction-ref {
+    font-weight: bold;
+}
+
+.transaction-account,
+.transaction-amount,
+.transaction-reason,
+.transaction-time {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.status-badge.green {
+    background: #16a34a;
+}
+
+.status-badge.yellow {
+    background: #ca8a04;
+}
+
+.status-badge.orange {
+    background: #ea580c;
+}
+
+.status-badge.red {
+    background: #dc2626;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.pagination-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pagination-btn:hover {
+    opacity: 0.9;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-text {
+    font-size: 14px;
+}

@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import "./Dashboard.css";
+import "../components/Card"
+import Transaction from "../components/Transaction"
 
 const Dashboard = () => {
 
@@ -151,9 +153,9 @@ const Dashboard = () => {
                             prev.map((t) =>
                                 t.id === id
                                     ? {
-                                          ...t,
-                                          isNew: false,
-                                      }
+                                        ...t,
+                                        isNew: false,
+                                    }
                                     : t
                             )
                         );
@@ -166,7 +168,7 @@ const Dashboard = () => {
                         [formattedTx.color]:
                             (
                                 prev[
-                                    formattedTx.color
+                                formattedTx.color
                                 ] || 0
                             ) + 1,
                     }));
@@ -217,11 +219,10 @@ const Dashboard = () => {
             <div className="view-buttons-container">
 
                 <button
-                    className={`view-btn ${
-                        activeView === "all"
+                    className={`view-btn ${activeView === "all"
                             ? "active-view-btn"
                             : ""
-                    }`}
+                        }`}
                     onClick={() => {
 
                         setActiveView("all");
@@ -233,11 +234,10 @@ const Dashboard = () => {
                 </button>
 
                 <button
-                    className={`view-btn ${
-                        activeView === "live"
+                    className={`view-btn ${activeView === "live"
                             ? "active-view-btn"
                             : ""
-                    }`}
+                        }`}
                     onClick={() => {
 
                         setActiveView("live");
@@ -278,113 +278,21 @@ const Dashboard = () => {
             </div>
 
             {/* =========================
-                LOG SECTION
-            ========================= */}
-
-            <div className="logs-section">
-
-                <div className="logs-header">
-
-                    <h2>
-                        {activeView === "all"
-                            ? "All Transactions"
-                            : "Live Transaction Stream"}
-                    </h2>
-
-                </div>
-
-                <div className="logs-container">
-
-                    {transactions.map((tx) => (
-
-                        <div
-                            key={tx.id}
-                            className={`log-row ${
-                                tx.isNew
-                                    ? "highlight-new"
-                                    : ""
-                            }`}
-                        >
-
-                            <div className="log-left">
-
-                                <span className="transaction-ref">
-                                    {tx.ref}
-                                </span>
-
-                                <span className="transaction-account">
-                                    Account: {tx.account}
-                                </span>
-
-                                <span className="transaction-amount">
-                                    {tx.amount}
-                                </span>
-
-                                <span className="transaction-reason">
-                                    {tx.reason}
-                                </span>
-
-                            </div>
-
-                            <div className="log-right">
-
-                                <span
-                                    className={`status-badge ${tx.color}`}
-                                >
-                                    {tx.color.toUpperCase()}
-                                </span>
-
-                                <span className="transaction-time">
-                                    {tx.time}
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    ))}
-
-                </div>
-
-                {/* =========================
                     PAGINATION
                 ========================= */}
 
-                {activeView === "all" && (
 
-                    <div className="pagination-container">
+            {/* =========================
+                LOG SECTION
+            ========================= */}
 
-                        <button
-                            className="pagination-btn"
-                            disabled={page === 0}
-                            onClick={() =>
-                                setPage((prev) => prev - 1)
-                            }
-                        >
-                            Previous
-                        </button>
-
-                        <span className="pagination-text">
-                            Page {page + 1} of {totalPages}
-                        </span>
-
-                        <button
-                            className="pagination-btn"
-                            disabled={
-                                page + 1 >= totalPages
-                            }
-                            onClick={() =>
-                                setPage((prev) => prev + 1)
-                            }
-                        >
-                            Next
-                        </button>
-
-                    </div>
-
-                )}
-
-            </div>
+        <Transaction
+    activeView={activeView}
+    transactions={transactions}
+    page={page}
+    totalPages={totalPages}
+    setPage={setPage}
+/>
 
         </div>
     );

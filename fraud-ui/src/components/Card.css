@@ -1,0 +1,55 @@
+.stat-card {
+    padding: 20px;
+    border-radius: 14px;
+    color: white;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card h2 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.stat-card p {
+    margin-top: 8px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   CARD COLORS
+========================= */
+
+.green-card {
+    background: linear-gradient(
+        135deg,
+        #0f9d58,
+        #34d399
+    );
+}
+
+.yellow-card {
+    background: linear-gradient(
+        135deg,
+        #d97706,
+        #facc15
+    );
+}
+
+.orange-card {
+    background: linear-gradient(
+        135deg,
+        #ea580c,
+        #fb923c
+    );
+}
+
+.red-card {
+    background: linear-gradient(
+        135deg,
+        #dc2626,
+        #f87171
+    );
+}
