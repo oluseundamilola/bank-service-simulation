@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import "./Dashboard.css";
-import "../components/Card"
+import Card from "../components/Card"; "../components/Card"
 import Transaction from "../components/Transaction"
 
 const Dashboard = () => {
@@ -20,19 +20,31 @@ const Dashboard = () => {
     const [activeView, setActiveView] = useState("all");
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
+    const [selectedColor, setSelectedColor] =
+        useState("");
+    const [selectedDate, setSelectedDate] =
+        useState("");
 
     const eventSourceRef = useRef(null);
 
     // =========================
     // FETCH ALL TRANSACTIONS
     // =========================
-    const fetchAllTransactions = async (pageNumber = 0) => {
+    const fetchAllTransactions = async (pageNumber = 0, colorFilter = "", dateFilter = "") => {
 
         try {
 
-            const response = await fetch(
-                `http://localhost:8070/api/user/transactions/search?page=${pageNumber}&size=50`
-            );
+            let url =
+                `http://localhost:8070/api/user/transactions/search?page=${pageNumber}&size=50`;
+
+            if (colorFilter) {
+                url += `&color=${colorFilter}`;
+            }
+            if (dateFilter) {
+                url += `&date=${dateFilter}`;
+            }
+
+            const response = await fetch(url);
 
             const data = await response.json();
 
@@ -84,7 +96,11 @@ const Dashboard = () => {
                 eventSourceRef.current.close();
             }
 
-            fetchAllTransactions(page);
+            fetchAllTransactions(
+                page,
+                selectedColor,
+                selectedDate
+            );
 
             return;
         }
@@ -196,7 +212,7 @@ const Dashboard = () => {
             }
         };
 
-    }, [activeView, page]);
+    }, [activeView, page, selectedColor, selectedDate]);
 
     return (
 
@@ -218,10 +234,55 @@ const Dashboard = () => {
 
             <div className="view-buttons-container">
 
+                <div className="date-filter-container">
+
+                    <button
+                        className="view-btn"
+                        onClick={() => {
+                            document
+                                .getElementById("datePicker")
+                                .showPicker();
+                        }}
+                    >
+                        Filter By Date
+                    </button>
+                    {selectedDate && (
+
+                        <button
+                            className="clear-filter-btn"
+                            onClick={() => {
+
+                                setSelectedDate("");
+                                setPage(0);
+
+                            }}
+                        >
+                            Clear Date
+                        </button>
+
+                    )}
+
+                    <input
+                        id="datePicker"
+                        type="date"
+                        className="hidden-date-input"
+                        value={selectedDate}
+                        onChange={(e) => {
+
+                            setPage(0);
+
+                            setSelectedDate(
+                                e.target.value
+                            );
+                        }}
+                    />
+
+                </div>
+
                 <button
                     className={`view-btn ${activeView === "all"
-                            ? "active-view-btn"
-                            : ""
+                        ? "active-view-btn"
+                        : ""
                         }`}
                     onClick={() => {
 
@@ -235,8 +296,8 @@ const Dashboard = () => {
 
                 <button
                     className={`view-btn ${activeView === "live"
-                            ? "active-view-btn"
-                            : ""
+                        ? "active-view-btn"
+                        : ""
                         }`}
                     onClick={() => {
 
@@ -255,25 +316,73 @@ const Dashboard = () => {
 
             <div className="stats-grid">
 
-                <div className="stat-card green-card">
-                    <h2>{stats.green}</h2>
-                    <p>Green Transactions</p>
-                </div>
+                <Card
+                    value={stats.green}
+                    label="Green Transactions"
+                    color="green"
+                    active={selectedColor === "green"}
+                    onClick={() => {
 
-                <div className="stat-card yellow-card">
-                    <h2>{stats.yellow}</h2>
-                    <p>Yellow Alerts</p>
-                </div>
+                        setPage(0);
 
-                <div className="stat-card orange-card">
-                    <h2>{stats.orange}</h2>
-                    <p>Orange Alerts</p>
-                </div>
+                        setSelectedColor((prev) =>
+                            prev === "green"
+                                ? ""
+                                : "green"
+                        );
+                    }}
+                />
 
-                <div className="stat-card red-card">
-                    <h2>{stats.red}</h2>
-                    <p>Blocked Transactions</p>
-                </div>
+                <Card
+                    value={stats.yellow}
+                    label="Yellow Alerts"
+                    color="yellow"
+                    active={selectedColor === "yellow"}
+                    onClick={() => {
+
+                        setPage(0);
+
+                        setSelectedColor((prev) =>
+                            prev === "yellow"
+                                ? ""
+                                : "yellow"
+                        );
+                    }}
+                />
+
+                <Card
+                    value={stats.orange}
+                    label="Orange Alerts"
+                    color="orange"
+                    active={selectedColor === "orange"}
+                    onClick={() => {
+
+                        setPage(0);
+
+                        setSelectedColor((prev) =>
+                            prev === "orange"
+                                ? ""
+                                : "orange"
+                        );
+                    }}
+                />
+
+                <Card
+                    value={stats.red}
+                    label="Blocked Transactions"
+                    color="red"
+                    active={selectedColor === "red"}
+                    onClick={() => {
+
+                        setPage(0);
+
+                        setSelectedColor((prev) =>
+                            prev === "red"
+                                ? ""
+                                : "red"
+                        );
+                    }}
+                />
 
             </div>
 
@@ -286,13 +395,13 @@ const Dashboard = () => {
                 LOG SECTION
             ========================= */}
 
-        <Transaction
-    activeView={activeView}
-    transactions={transactions}
-    page={page}
-    totalPages={totalPages}
-    setPage={setPage}
-/>
+            <Transaction
+                activeView={activeView}
+                transactions={transactions}
+                page={page}
+                totalPages={totalPages}
+                setPage={setPage}
+            />
 
         </div>
     );

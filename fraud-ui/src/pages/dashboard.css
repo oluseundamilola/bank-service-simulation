@@ -350,3 +350,29 @@ body {
         align-items: flex-start;
     }
 }
+
+.date-filter-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hidden-date-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.clear-filter-btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.clear-filter-btn:hover {
+    opacity: 0.9;
+}

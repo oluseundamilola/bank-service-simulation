@@ -3,6 +3,7 @@ package com.app.bank.extended.service;
 import com.app.bank.domain.enumeration.TransactionStatus;
 import com.app.bank.domain.enumeration.TransactionType;
 import com.app.bank.extended.DTOs.TransactionEventDTO;
+import com.app.bank.extended.DTOs.enums.FraudScenario;
 import com.app.bank.extended.events.TransactionEventPublisher;
 import com.app.bank.extended.utils.BankAccountUtils;
 import com.app.bank.service.TransactionService;
@@ -90,21 +91,10 @@ public class TransactionSimulationService {
                 TransactionDTO transaction =
                     buildPendingTransaction(sender, receiver, amount);
 
-                int i = fraudChances();
-                if(i == 6){
-                    transaction.setIpAddress("12.213.000");
-                    transaction.setLocation("China");
-                }
-                if(i == 4){
-                    transaction.setAmount(amount.multiply(BigDecimal.valueOf(10)));
-                    transaction.setNarration("Crypto purchase");
-                }
-                if(i == 1){
-                    transaction.setAmount(amount.multiply(BigDecimal.valueOf(10)));
-                    transaction.setIpAddress("12.213.565");
-                    transaction.setLocation("Russia");
-                    transaction.setNarration("Bitcoin purchase");
-                }
+                FraudScenario scenario = randomScenario();
+
+                applyFraudScenario(transaction, scenario);
+
 
 
                 TransactionDTO savedTransaction =
@@ -214,8 +204,31 @@ public class TransactionSimulationService {
         return amount.setScale(2, RoundingMode.HALF_UP);
     }
 
-    private int fraudChances() {
-        return random.nextInt(10) + 1;
+    private FraudScenario randomScenario() {
+
+        int chance = random.nextInt(100);
+
+        if (chance < 65) {
+            return FraudScenario.NORMAL;
+        }
+
+        if (chance < 78) {
+            return FraudScenario.RAPID_VELOCITY;
+        }
+
+        if (chance < 88) {
+            return FraudScenario.HIGH_AMOUNT;
+        }
+
+        if (chance < 95) {
+            return FraudScenario.IMPOSSIBLE_LOCATION;
+        }
+
+        if (chance < 99) {
+            return FraudScenario.CRYPTO_SCAM;
+        }
+
+        return FraudScenario.ACCOUNT_TAKEOVER;
     }
 
     /**
@@ -419,6 +432,70 @@ public class TransactionSimulationService {
         );
 
         return event;
+    }
+
+
+    private void applyFraudScenario(
+        TransactionDTO transaction,
+        FraudScenario scenario
+    ) {
+
+        switch (scenario) {
+
+            case RAPID_VELOCITY -> {
+
+                transaction.setNarration("Rapid POS Transactions");
+            }
+
+            case HIGH_AMOUNT -> {
+
+                transaction.setAmount(
+                    transaction.getAmount()
+                        .multiply(BigDecimal.valueOf(5))
+                );
+
+                transaction.setNarration("Large Transfer");
+            }
+
+            case IMPOSSIBLE_LOCATION -> {
+
+                transaction.setLocation("Russia");
+
+                transaction.setIpAddress("185.23.44.12");
+            }
+
+            case CRYPTO_SCAM -> {
+
+                transaction.setAmount(
+                    transaction.getAmount()
+                        .multiply(BigDecimal.valueOf(8))
+                );
+
+                transaction.setNarration("Bitcoin Purchase");
+
+                transaction.setLocation("China");
+            }
+
+            case ACCOUNT_TAKEOVER -> {
+
+                transaction.setDeviceId(generateDeviceId());
+
+                transaction.setLocation("Russia");
+
+                transaction.setIpAddress("201.55.77.12");
+
+                transaction.setAmount(
+                    transaction.getAmount()
+                        .multiply(BigDecimal.valueOf(10))
+                );
+
+                transaction.setNarration("Wallet Drain Attempt");
+            }
+
+            default -> {
+                // NORMAL
+            }
+        }
     }
 
 }

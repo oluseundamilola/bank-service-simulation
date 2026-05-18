@@ -53,3 +53,17 @@
         #f87171
     );
 }
+
+.stat-card {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.active-card {
+    border: 3px solid white;
+    transform: scale(1.03);
+}
