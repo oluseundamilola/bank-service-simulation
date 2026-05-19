@@ -171,6 +171,17 @@ body {
 .dashboard-header {
     margin-bottom: 30px;
 }
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
 
 .dashboard-header h1 {
     margin: 0;

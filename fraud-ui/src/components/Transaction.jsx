@@ -1,5 +1,6 @@
 import React from "react";
 import "./Transaction.css";
+import { useNavigate } from "react-router-dom";
 
 const Transaction = ({
     activeView,
@@ -8,6 +9,12 @@ const Transaction = ({
     totalPages,
     setPage,
 }) => {
+
+    const navigate = useNavigate();
+
+    const handleTransactionClick = (tx) => {
+        navigate(`/user/transactions/${tx.account}`);
+    };
 
     return (
 
@@ -72,6 +79,8 @@ const Transaction = ({
                                 ? "highlight-new"
                                 : ""
                         }`}
+                         onClick={() => handleTransactionClick(tx)}
+                        style={{ cursor: "pointer" }}
                     >
 
                         <div className="log-left">

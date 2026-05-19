@@ -30,7 +30,12 @@ const UserTransactions = () => {
 
                 const data = await response.json();
 
-                setTransactions(data);
+                const sortedTransactions = [...data].sort(
+                    (a, b) =>
+                        new Date(b.createdAt) - new Date(a.createdAt)
+                );
+
+                setTransactions(sortedTransactions);
 
             } catch (err) {
 

@@ -219,12 +219,27 @@ const Dashboard = () => {
         <div className="dashboard-container">
 
             <div className="dashboard-header">
+                <div className="dashboard-header">
 
-                <h1>Fraud Engine Dashboard</h1>
+                    <div className="dashboard-title">
 
-                <p>
-                    Real-time fraud monitoring system
-                </p>
+                        <img
+                            src="/logo.png"
+                            alt="Fraud Engine Logo"
+                            className="dashboard-logo"
+                        />
+
+                        <div>
+                            <h1>Fraud Engine Dashboard</h1>
+
+                            <p>
+                                Real-time fraud monitoring system
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 

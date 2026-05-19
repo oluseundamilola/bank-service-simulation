@@ -101,6 +101,7 @@ public class TransactionSimulationService {
                     transactionService.save(transaction);
 
                 TransactionEventDTO eventToPublish = convertTransactionToEvent(savedTransaction);
+                eventToPublish.setCustomerBalance(sender.getBalance());
                 transactionEventPublisher.publishTransaction(eventToPublish);
 
 
